@@ -1,13 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import readme from '../data/README.md?raw';
 import { agentFiles, structuredData } from './agents';
-import { AddPage, HomePage } from './Page';
+import { AddPage } from './AddPage';
+import { HomePage } from './Page';
 import { parseReadme } from './parse';
+import { sitemap, type Dates } from './sitemap';
 
 const atlas = parseReadme(readme);
 
 /** `path` is the HTML file being built, such as /index.html. */
-export function render(path: string) {
+export function render(path: string, dates: Dates) {
   if (path.startsWith('/add/')) {
     return {
       head: '',
@@ -16,10 +18,10 @@ export function render(path: string) {
     };
   }
   return {
-    head: structuredData(atlas),
+    head: structuredData(atlas, dates.home),
     body: renderToStaticMarkup(<HomePage atlas={atlas} />),
     description: `${atlas.count} AI tools in ${atlas.sections.length} categories, free and paid. Search them all on one page.`,
   };
 }
 
-export const files = () => agentFiles(atlas);
+export const files = (dates: Dates) => ({ ...agentFiles(atlas), 'sitemap.xml': sitemap(dates) });

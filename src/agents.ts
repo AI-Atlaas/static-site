@@ -69,7 +69,7 @@ function json({ sections, count }: Atlas) {
 }
 
 /** schema.org data for search engines, as a script tag for the page's head. */
-export function structuredData({ sections, count }: Atlas): string {
+export function structuredData({ sections, count }: Atlas, updated?: string): string {
   const publisher = { '@type': 'Organization', name: 'AI Atlaas', url: site, logo: `${site}favicon.svg`, sameAs: ['https://github.com/AI-Atlaas'] };
   const data = {
     '@context': 'https://schema.org',
@@ -82,6 +82,7 @@ export function structuredData({ sections, count }: Atlas): string {
         url: site,
         license,
         isAccessibleForFree: true,
+        dateModified: updated,
         creator: publisher,
         keywords: sections.map((s) => s.title),
         distribution: [
