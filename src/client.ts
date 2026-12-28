@@ -16,10 +16,10 @@ if (document.querySelector('#search')) directory();
 
 for (const button of $$<HTMLButtonElement>('[data-copy]')) {
   const label = button.querySelector('span')!;
-  const source = $('[data-copy-text]');
+  const source = (button.closest('[data-copy-group]') ?? document).querySelector('[data-copy-text]')!;
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(source.textContent);
+      await navigator.clipboard.writeText(source.textContent ?? '');
       label.textContent = 'Copied';
     } catch {
       // The browser blocked the clipboard, so the text is selected for copying by hand.

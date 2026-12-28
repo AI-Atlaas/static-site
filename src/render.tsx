@@ -22,7 +22,7 @@ export function render(path: string, dates: Dates) {
     return {
       head: '',
       body: renderToStaticMarkup(<BrandPage />),
-      description: 'Download the AI Atlaas logo and symbol as SVG or PNG, for light and dark backgrounds, and open the brand book.',
+      description: 'Download the AI Atlaas and Pixel Foundry logos in every color, copy the brand colors, and open the brand book.',
     };
   }
   return {
