@@ -1,4 +1,6 @@
 import { createServer, defineConfig, type Plugin, type ViteDevServer } from 'vite';
+import { lastChanged } from './scripts/last-changed.ts';
+import { pageFiles } from './src/sitemap.ts';
 
 // The page is plain HTML: React and Pixel Foundry run here, when the site is built, and are not sent
 // to the browser. Only src/client.ts (search, theme, current category) is.
@@ -14,21 +16,22 @@ async function withRenderer<T>(use: (renderer: Renderer) => T): Promise<T> {
 }
 
 function renderPage(): Plugin {
+  const dates = { home: lastChanged(pageFiles.home), add: lastChanged(pageFiles.add) };
   return {
     name: 'render-page',
     transformIndexHtml: {
       order: 'pre',
       async handler(html, { server, path }) {
-        const page = server ? (await load(server)).render(path) : await withRenderer((renderer) => renderer.render(path));
+        const page = server ? (await load(server)).render(path, dates) : await withRenderer((renderer) => renderer.render(path, dates));
         return html
           .replaceAll('%DESCRIPTION%', () => page.description)
           .replace('<!--head-->', () => page.head)
           .replace('<!--page-->', () => page.body);
       },
     },
-    // llms.txt, llms-full.txt and tools.json. Only in the built site, not on the dev server.
+    // llms.txt, llms-full.txt, tools.json and sitemap.xml. Only in the built site, not on the dev server.
     async generateBundle() {
-      const files = await withRenderer((renderer) => renderer.files());
+      const files = await withRenderer((renderer) => renderer.files(dates));
       for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
     },
   };

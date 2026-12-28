@@ -24,8 +24,10 @@ npm run build      # writes dist/
 ```
 
 - `src/parse.ts` reads the README.
-- `src/Page.tsx` has the directory and the "Add a tool" help page. Both are rendered to HTML when the site is built, so React isn't sent to visitors.
+- `src/Page.tsx` has the directory, header and footer. The pages are rendered to HTML when the site is built, so React isn't sent to visitors.
 - `src/agents.ts` writes the versions for AI agents and other programs: [`llms.txt`](https://ai.atlaas.net/llms.txt), [`llms-full.txt`](https://ai.atlaas.net/llms-full.txt), [`tools.json`](https://ai.atlaas.net/tools.json) and the structured data in the page.
+- `src/sitemap.ts` writes the sitemap. Each page's date is the last change to its own files, taken from the git history.
+- `src/AddPage.tsx` is the "Add a tool" help page.
 - `src/client.ts` adds search, the theme switch, the current category and the copy button.
 
 ## License
