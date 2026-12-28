@@ -1,0 +1,111 @@
+name: Site
+
+# Publishes the site when this repo changes, and when the AI-Atlaas README does. The README is public,
+# so checking it needs no token or secret.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: Publish even if the README lost many tools
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.readme.outputs.changed }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Get the latest README
+        id: readme
+        if: github.event_name != 'pull_request'
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink || false }}
+        run: node scripts/fetch-readme.ts
+      - name: Decide whether to publish
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANGED: ${{ steps.readme.outputs.changed }}
+        run: |
+          if [ "$EVENT" = pull_request ] || { [ "$EVENT" = schedule ] && [ "$CHANGED" != true ]; }; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check and build
+        if: steps.plan.outputs.publish == 'true' || github.event_name == 'pull_request'
+        run: |
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm test
+          npm run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.plan.outputs.publish == 'true'
+        with:
+          path: dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.readme.outputs.changed == 'true'
+        with:
+          name: readme
+          path: data/README.md
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Runs last, so a failed deploy is tried again on the next check. The commits also keep the schedule
+  # alive: GitHub turns schedules off in public repos after 60 days without activity.
+  save-readme:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: readme
+          path: data
+      - name: Commit the README copy
+        run: |
+          git diff --quiet -- data/README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the README copy' -- data/README.md
+          git push
