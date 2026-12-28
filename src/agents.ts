@@ -41,7 +41,7 @@ ${sections.map((s) => `- [${markdownText(s.title)}](${site}#${encodeURIComponent
 ## Optional
 
 - [Documentation](https://docs.ai.atlaas.net/): AI Atlaas docs
-- [Brand](${site}brand/): logos to download, and the brand book
+- [Brand](${site}brand/): AI Atlaas and Pixel Foundry logos to download, brand colors, and the brand book
 - [Pixel Foundry](https://pixelfoundry.atlaas.net/): the design system this site uses
 `;
 }
