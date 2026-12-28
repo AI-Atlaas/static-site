@@ -159,6 +159,12 @@ function Footer({ home }: { home: string }) {
             <a href={`${repo}/graphs/contributors`}>Contributors</a>
             <a href={`${repo}/blob/main/LICENSE`}>License</a>
           </nav>
+          <nav className="footer-links" aria-labelledby="footer-resources">
+            <h2 id="footer-resources">Resources</h2>
+            <a href="https://docs.ai.atlaas.net/">Documentation</a>
+            <a href="https://pixelfoundry.atlaas.net/">Pixel Foundry</a>
+            <a href="https://docs.ai.atlaas.net/pixel-foundry">Pixel Foundry docs</a>
+          </nav>
         </div>
         <div className="footer-bottom">
           <p>Tools are suggested by contributors. Check each tool's website for its current price and terms.</p>
