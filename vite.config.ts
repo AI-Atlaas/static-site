@@ -4,24 +4,32 @@ import { createServer, defineConfig, type Plugin, type ViteDevServer } from 'vit
 // to the browser. Only src/client.ts (search, theme, current category) is.
 const ssr = { noExternal: ['@ai-atlaas/pixel-foundry', '@base-ui/react'] };
 
+type Renderer = typeof import('./src/render.tsx');
+const load = (server: ViteDevServer) => server.ssrLoadModule('/src/render.tsx') as Promise<Renderer>;
+
+/** Runs `use` with the page renderer, loaded by a Vite server that lasts only for the call. */
+async function withRenderer<T>(use: (renderer: Renderer) => T): Promise<T> {
+  const server = await createServer({ configFile: false, appType: 'custom', logLevel: 'warn', ssr, server: { middlewareMode: true, hmr: false, ws: false, watch: null } });
+  try { return use(await load(server)); } finally { await server.close(); }
+}
+
 function renderPage(): Plugin {
-  const render = async (server: ViteDevServer, path: string) => {
-    const page = (await server.ssrLoadModule('/src/render.tsx')) as typeof import('./src/render.tsx');
-    return page.render(path);
-  };
   return {
     name: 'render-page',
     transformIndexHtml: {
       order: 'pre',
       async handler(html, { server, path }) {
-        let page;
-        if (server) page = await render(server, path);
-        else {
-          const temporary = await createServer({ configFile: false, appType: 'custom', logLevel: 'warn', ssr, server: { middlewareMode: true, hmr: false, ws: false, watch: null } });
-          try { page = await render(temporary, path); } finally { await temporary.close(); }
-        }
-        return html.replaceAll('%DESCRIPTION%', () => page.description).replace('<!--page-->', () => page.body);
+        const page = server ? (await load(server)).render(path) : await withRenderer((renderer) => renderer.render(path));
+        return html
+          .replaceAll('%DESCRIPTION%', () => page.description)
+          .replace('<!--head-->', () => page.head)
+          .replace('<!--page-->', () => page.body);
       },
+    },
+    // llms.txt, llms-full.txt and tools.json. Only in the built site, not on the dev server.
+    async generateBundle() {
+      const files = await withRenderer((renderer) => renderer.files());
+      for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
     },
   };
 }
