@@ -140,7 +140,7 @@ function Cards({ tools, category, nested }: { tools: Tool[]; category: string; n
       {tools.map((tool, index) => (
         <li key={index} data-tool="">
           <PixelCard className="card">
-            <Name className="card-name"><a href={tool.href}>{tool.name}</a></Name>
+            <Name className="card-name"><a href={tool.href} target="_blank" rel="noopener">{tool.name}</a></Name>
             <p className="card-host">{tool.host}</p>
             {tool.description.length > 0 && <p className="card-text">{tool.description.map(renderInline)}</p>}
             <div className="card-foot">
@@ -156,7 +156,7 @@ function Cards({ tools, category, nested }: { tools: Tool[]; category: string; n
 }
 
 function renderInline(part: Inline, key: number) {
-  if (part.type === 'link') return <a key={key} href={part.href}>{part.text}</a>;
+  if (part.type === 'link') return <a key={key} href={part.href} target="_blank" rel="noopener">{part.text}</a>;
   if (part.type === 'strong') return <strong key={key}>{part.text}</strong>;
   if (part.type === 'code') return <code key={key}>{part.text}</code>;
   return part.text;
