@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import readme from '../data/README.md?raw';
 import { agentFiles, structuredData } from './agents';
 import { AddPage } from './AddPage';
+import { BrandPage } from './BrandPage';
 import { HomePage } from './Page';
 import { parseReadme } from './parse';
 import { sitemap, type Dates } from './sitemap';
@@ -15,6 +16,13 @@ export function render(path: string, dates: Dates) {
       head: '',
       body: renderToStaticMarkup(<AddPage />),
       description: 'How to add an AI tool to the AI Atlaas directory with a pull request on GitHub, step by step.',
+    };
+  }
+  if (path.startsWith('/brand/')) {
+    return {
+      head: '',
+      body: renderToStaticMarkup(<BrandPage />),
+      description: 'Download the AI Atlaas logo and symbol as SVG or PNG, for light and dark backgrounds, and open the brand book.',
     };
   }
   return {

@@ -28,6 +28,7 @@ npm run build      # writes dist/
 - `src/agents.ts` writes the versions for AI agents and other programs: [`llms.txt`](https://ai.atlaas.net/llms.txt), [`llms-full.txt`](https://ai.atlaas.net/llms-full.txt), [`tools.json`](https://ai.atlaas.net/tools.json) and the structured data in the page.
 - `src/sitemap.ts` writes the sitemap. Each page's date is the last change to its own files, taken from the git history.
 - `src/AddPage.tsx` is the "Add a tool" help page.
+- `src/BrandPage.tsx` is the page with the logos. The files are in `public/brand/`. After changing one, also update `ai-atlaas-brand.zip` there.
 - `src/client.ts` adds search, the theme switch, the current category and the copy button.
 
 ## License

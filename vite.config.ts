@@ -16,7 +16,7 @@ async function withRenderer<T>(use: (renderer: Renderer) => T): Promise<T> {
 }
 
 function renderPage(): Plugin {
-  const dates = { home: lastChanged(pageFiles.home), add: lastChanged(pageFiles.add) };
+  const dates = { home: lastChanged(pageFiles.home), add: lastChanged(pageFiles.add), brand: lastChanged(pageFiles.brand) };
   return {
     name: 'render-page',
     transformIndexHtml: {
@@ -42,7 +42,7 @@ export default defineConfig({
   base: './',
   plugins: [renderPage()],
   ssr,
-  build: { rolldownOptions: { input: ['index.html', 'add/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'add/index.html', 'brand/index.html'] } },
   server: { port: 5290, strictPort: true },
   preview: { port: 5291, strictPort: true },
 });
