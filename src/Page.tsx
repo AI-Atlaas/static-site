@@ -108,6 +108,7 @@ export function Footer({ home }: { home: string }) {
           <nav className="footer-links" aria-labelledby="footer-resources">
             <h2 id="footer-resources">Resources</h2>
             <a href="https://docs.ai.atlaas.net/">Documentation</a>
+            <a href={`${home}brand/`}>Brand and logos</a>
             <a href="https://pixelfoundry.atlaas.net/">Pixel Foundry</a>
             <a href="https://docs.ai.atlaas.net/pixel-foundry">Pixel Foundry docs</a>
           </nav>
@@ -125,8 +126,8 @@ export function Footer({ home }: { home: string }) {
 function Logo({ home }: { home: string }) {
   return (
     <a className="logo" href={home}>
-      <img className="when-light" src="/logo.svg" width="142" height="40" alt="AI Atlaas" />
-      <img className="when-dark" src="/logo-dark.svg" width="142" height="40" alt="AI Atlaas" />
+      <img className="when-light" src="/brand/ai-atlaas-logo-on-light.svg" width="142" height="40" alt="AI Atlaas" />
+      <img className="when-dark" src="/brand/ai-atlaas-logo-on-dark.svg" width="142" height="40" alt="AI Atlaas" />
     </a>
   );
 }

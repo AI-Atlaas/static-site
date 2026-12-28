@@ -95,6 +95,23 @@ h3:not(.card-name) { font-size: var(--text-xl); }
 .guide strong { font-weight: var(--weight-medium); }
 .links { display: grid; gap: var(--space-2); }
 
+/* The "Brand" page */
+.brand { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9); padding-block: var(--space-9) var(--space-10); }
+.brand-intro { display: grid; justify-items: start; gap: var(--space-4); }
+.brand-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.brand-note, .asset p, .asset-files span { color: var(--muted-foreground); font-size: var(--text-sm); font-weight: var(--weight-regular); }
+.brand section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: var(--space-4); }
+.assets > li { display: grid; min-width: 0; }
+.asset { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.asset-previews { display: flex; margin-bottom: var(--space-2); border: 1px solid var(--line); }
+.asset-preview { flex: 1; display: grid; place-items: center; min-width: 0; min-height: 192px; padding: var(--space-5); }
+.asset-preview img { display: block; max-width: 100%; height: auto; }
+/* The same in both themes, to show each logo on the background it is made for. */
+.asset-preview[data-background=light] { background: #effbf4; }
+.asset-preview[data-background=dark] { background: #150525; }
+.asset-files { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); }
+
 .footer { border-top: 1px solid var(--line); font-size: var(--text-sm); font-weight: var(--weight-regular); }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 144px); gap: var(--space-7); padding-block: var(--space-8); }
 .footer-brand { display: grid; align-content: start; justify-items: start; gap: var(--space-4); max-width: 320px; }
