@@ -143,8 +143,8 @@ export function Cards({ tools, category, items, home, nested }: { tools: Tool[];
           <PixelCard className="card">
             <Name className="card-name"><a href={`${home}${items.of(tool).path}`}>{tool.name}</a></Name>
             <p className="card-host">{tool.host}</p>
-            {/* The whole card opens the tool's page, so links in the description only work there. */}
-            {tool.description.length > 0 && <p className="card-text">{tool.description.map((part, key) => (part.type === 'link' ? part.text : renderInline(part, key)))}</p>}
+            {/* The whole card opens the tool's page, so links in the description only work there. Kept when empty, for its height. */}
+            <p className="card-text">{tool.description.map((part, key) => (part.type === 'link' ? part.text : renderInline(part, key)))}</p>
             <div className="card-foot">
               <span className="px-badge">{category}</span>
               {/* The name's link covers the whole card, so this is only its visible button. */}
