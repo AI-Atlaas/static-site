@@ -1,5 +1,6 @@
 // The same directory for AI agents and other programs: a short guide, the full list as Markdown, and
 // the full list as JSON. All of it comes from the README, like the page.
+import type { Item } from './items.ts';
 import { sectionCount, type Atlas, type Inline, type Tool } from './parse.ts';
 
 export const site = 'https://ai.atlaas.net/';
@@ -93,6 +94,22 @@ export function structuredData({ sections, count }: Atlas, updated?: string): st
       },
     ],
   };
-  // "<" is escaped so that text from the README can't close the script tag.
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  return jsonLd(data);
 }
+
+/** Where a tool's page is in the directory, for search engines. One trail for each category it is listed in. */
+export function breadcrumbs({ tool, path, places }: Item): string {
+  const trails = places.map(({ section, group }) => {
+    const steps = [
+      { name: 'AI Atlaas', item: site },
+      { name: section.title, item: `${site}#${encodeURIComponent(section.id)}` },
+      ...(group ? [{ name: group.title, item: `${site}#${encodeURIComponent(group.id)}` }] : []),
+      { name: tool.name, item: `${site}${path}` },
+    ];
+    return { '@type': 'BreadcrumbList', itemListElement: steps.map((step, index) => ({ '@type': 'ListItem', position: index + 1, ...step })) };
+  });
+  return jsonLd({ '@context': 'https://schema.org', '@graph': trails });
+}
+
+// "<" is escaped so that text from the README can't close the script tag.
+const jsonLd = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
