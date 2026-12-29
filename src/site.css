@@ -62,15 +62,15 @@ h3:not(.card-name) { font-size: var(--text-xl); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-4); }
 .cards > li { display: grid; min-width: 0; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
-.card-name { font-family: var(--font-body); font-size: var(--text-lg); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
+/* Every card is the same height: one line of name, three of description. The tool's page has them in full. */
+.card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--text-lg); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
 .card-name a { text-decoration: none; }
 .card-name a::after { content: ''; position: absolute; inset: 0; }
 .card-name a:focus-visible { outline: none; }
 .card:has(.card-name a:focus-visible) { outline: 2px dashed var(--ring); outline-offset: var(--focus-offset); }
 .card-host { margin-top: 2px; color: var(--muted-foreground); font: 400 var(--text-xs) / 1.5 var(--font-mono); }
-.card-text { margin-block: var(--space-3) var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: var(--leading-body); }
+.card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; min-height: 3lh; overflow: hidden; margin-block: var(--space-3) var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: var(--leading-body); }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; }
-.card-host + .card-foot { padding-top: var(--space-5); }
 .card-foot .px-badge { min-width: 0; border-color: var(--line); background: transparent; color: var(--muted-foreground); white-space: normal; }
 /* Clicks go through to the card's link, which is underneath. */
 .card-foot .px-button { flex: none; width: var(--control-sm); padding: 0; pointer-events: none; }
