@@ -17,7 +17,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ai-atlaas/pixel-foundry": "^0.7.0",
+    "@ai-atlaas/pixel-foundry": "^0.7.1",
     "@base-ui/react": "^1.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
