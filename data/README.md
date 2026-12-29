@@ -161,6 +161,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Prompt Generator](https://trypromptgenerator.com/)  
    Free prompt generator that writes prompts in the syntax of the AI tool you pick: ChatGPT, Claude, Gemini, Midjourney, Nano Banana, Veo, Sora and more. 10 free prompts a day without an account, paid plans from $9/month.
+
+- [DailyVox](https://getdailyvox.com/?utm_source=AI-Atlaas&utm_medium=listing)  
+   Free voice journal for iPhone and Android. You talk, the phone transcribes it. No account, no server, and you can seal entries until next year.
 ---
 
 ### 🎧 Text to Speech
@@ -237,6 +240,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [ImagineYourBook](https://www.imagineyourbook.com/)  
    AI book drafting studio: plans and writes text books of roughly 5,000 to 120,000 words in many languages, with chapters, title and front cover, plus 10-second promo trailers. $0 7-day trial with a 10,000-word Small Book (payment method required), then $24.99/month.
+
+- [KDPanda](https://kdpanda.com)  
+   Turns one idea into a finished book for Amazon KDP: novels, picture books, coloring books and puzzle books, with print-ready pages and cover. Free plan with a watermark.
 
 #### Image Generator
 
@@ -828,6 +834,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [SocialEcho](https://www.socialecho.net/)  
    AI workspace for publishing, engagement, listening and analytics across 11 social platforms, including Instagram, TikTok, X, YouTube and LinkedIn.
+
+- [BulkPublish](https://www.bulkpublish.com)  
+   Social media management tool to draft, schedule and publish posts across 15 networks, with a content calendar, media library, inbox and analytics, plus a hosted MCP server for AI assistants.
 
 ---
 
@@ -1551,6 +1560,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Kelyx AI](https://kelyxai.com/)  
    Free site to read, watch and share AI-made comics, books, music, films and art, with guides on how each kind is made and free browser tools for prompts, aspect ratios and lyrics.
+
+- [GoatHub 58q8](https://www.58q8.com/compare?utm_source=ai-atlaas&utm_medium=referral&utm_campaign=batch1)  
+   Chinese-language AI tool selection site: compare tools across 16 dimensions and check verified free quota, watermark, commercial-use terms and China access before paying (30 tools deeply verified, 10 marked direct-access, 24 workflow scenes).
 
 ---
 
