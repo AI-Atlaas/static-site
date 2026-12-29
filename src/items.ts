@@ -54,8 +54,9 @@ export function itemPages(atlas: Atlas): Items {
   return { list: [...bySlug.values()], of };
 }
 
+// Cut to 80 characters, because a folder name that is too long stops the build.
 const slugify = (name: string) =>
-  name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 80).replace(/-$/, '');
 
 const sameLink = (a: Tool, b: Tool) => a.href.replace(/\/$/, '') === b.href.replace(/\/$/, '');
 
@@ -63,7 +64,8 @@ const sameLink = (a: Tool, b: Tool) => a.href.replace(/\/$/, '') === b.href.repl
 export function summary({ tool, places }: Item): string {
   const text = tool.description.map((part) => part.text).join('').replace(/\s+/g, ' ').trim();
   if (!text) return `${tool.name} in the AI Atlaas directory, listed under ${places[0].section.title}.`;
-  return text.length <= 160 ? text : `${text.slice(0, 159).replace(/\s+\S*$/, '')}…`;
+  // The first replace drops half an emoji, if the cut falls inside one.
+  return text.length <= 160 ? text : `${text.slice(0, 159).replace(/[\uD800-\uDBFF]$/, '').replace(/\s+\S*$/, '')}…`;
 }
 
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);

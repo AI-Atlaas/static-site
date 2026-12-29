@@ -30,6 +30,13 @@ test('makes an address from any name', () => {
   assert.deepEqual(slugs('### A\n- [Café & Co.](https://c.example)\n- [../_template](https://t.example)\n- [通义](https://q.example)'), ['cafe-and-co', 'template', 'q-example']);
 });
 
+test('keeps addresses short enough to be folder names', () => {
+  const name = 'very long name '.repeat(30);
+  const [first, second] = slugs(`### A\n- [${name}](https://a.example)\n- [${name}](https://b.example)`);
+  assert.ok(first.length <= 80 && !first.endsWith('-'));
+  assert.equal(second, `${first}-b-example`);
+});
+
 test('suggests other tools from the same list', () => {
   const { list } = pages(`### A\n${Array.from({ length: 9 }, (_, n) => `- [T${n}](https://t${n}.example)`).join('\n')}\n### B\n- [Alone](https://b.example)`);
   assert.deepEqual(list[7].related.map((tool) => tool.name), ['T8', 'T0', 'T1', 'T2', 'T3', 'T4']);
@@ -45,4 +52,6 @@ test('keeps README text from adding HTML or filling placeholders', () => {
 test('cuts long descriptions between words', () => {
   const text = summary(pages(`### A\n- [A](https://a.example)\n  ${'word '.repeat(60)}`).list[0]);
   assert.ok(text.length <= 160 && text.endsWith('word…'));
+  const emoji = summary(pages(`### A\n- [A](https://a.example)\n  ${'x'.repeat(158)}😀 and more`).list[0]);
+  assert.equal(emoji, `${'x'.repeat(158)}…`);
 });
