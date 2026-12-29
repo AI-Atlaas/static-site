@@ -1,9 +1,10 @@
 import { Icon, PixelButton, PixelCard } from '@ai-atlaas/pixel-foundry';
+import type { Items } from './items';
 import { sectionCount, type Atlas, type Inline, type Tool } from './parse';
 
 export const repo = 'https://github.com/AI-Atlaas/AI-Atlaas';
 
-export function HomePage({ atlas }: { atlas: Atlas }) {
+export function HomePage({ atlas, items }: { atlas: Atlas; items: Items }) {
   return (
     <>
       <Header home="./" skip="Skip to the tools" />
@@ -41,11 +42,11 @@ export function HomePage({ atlas }: { atlas: Atlas }) {
           {atlas.sections.map((section) => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} data-section="">
               <h2 id={`${section.id}-title`}><span className="emoji" aria-hidden="true">{section.emoji}</span> {section.title}</h2>
-              <Cards tools={section.tools} category={section.title} />
+              <Cards tools={section.tools} category={section.title} items={items} home="./" />
               {section.groups.map((group) => (
                 <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} data-section="">
                   <h3 id={`${group.id}-title`}>{group.title}</h3>
-                  <Cards tools={group.tools} category={group.title} nested />
+                  <Cards tools={group.tools} category={group.title} items={items} home="./" nested />
                 </section>
               ))}
             </section>
@@ -132,7 +133,7 @@ function Logo({ home }: { home: string }) {
   );
 }
 
-function Cards({ tools, category, nested }: { tools: Tool[]; category: string; nested?: boolean }) {
+export function Cards({ tools, category, items, home, nested }: { tools: Tool[]; category: string; items: Items; home: string; nested?: boolean }) {
   if (!tools.length) return null;
   const Name = nested ? 'h4' : 'h3';
   return (
@@ -140,13 +141,14 @@ function Cards({ tools, category, nested }: { tools: Tool[]; category: string; n
       {tools.map((tool, index) => (
         <li key={index} data-tool="">
           <PixelCard className="card">
-            <Name className="card-name"><a href={tool.href} target="_blank" rel="noopener">{tool.name}</a></Name>
+            <Name className="card-name"><a href={`${home}${items.of(tool).path}`}>{tool.name}</a></Name>
             <p className="card-host">{tool.host}</p>
-            {tool.description.length > 0 && <p className="card-text">{tool.description.map(renderInline)}</p>}
+            {/* The whole card opens the tool's page, so links in the description only work there. */}
+            {tool.description.length > 0 && <p className="card-text">{tool.description.map((part, key) => (part.type === 'link' ? part.text : renderInline(part, key)))}</p>}
             <div className="card-foot">
               <span className="px-badge">{category}</span>
               {/* The name's link covers the whole card, so this is only its visible button. */}
-              <span className="px-button outline sm" aria-hidden="true">Visit <Icon name="external" size={12} /></span>
+              <span className="px-button outline sm" aria-hidden="true"><Icon name="arrow" size={12} /></span>
             </div>
           </PixelCard>
         </li>
@@ -155,7 +157,7 @@ function Cards({ tools, category, nested }: { tools: Tool[]; category: string; n
   );
 }
 
-function renderInline(part: Inline, key: number) {
+export function renderInline(part: Inline, key: number) {
   if (part.type === 'link') return <a key={key} href={part.href} target="_blank" rel="noopener">{part.text}</a>;
   if (part.type === 'strong') return <strong key={key}>{part.text}</strong>;
   if (part.type === 'code') return <code key={key}>{part.text}</code>;

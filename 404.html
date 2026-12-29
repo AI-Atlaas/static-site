@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - AI Atlaas</title>
+  <meta name="description" content="%DESCRIPTION%">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/site.css">
+  <script>
+    // Runs before the page is drawn, so the saved theme doesn't flash.
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}
+  </script>
+</head>
+<body>
+  <!--page-->
+  <script type="module" src="/src/client.ts"></script>
+</body>
+</html>

@@ -69,11 +69,11 @@ h3:not(.card-name) { font-size: var(--text-xl); }
 .card:has(.card-name a:focus-visible) { outline: 2px dashed var(--ring); outline-offset: var(--focus-offset); }
 .card-host { margin-top: 2px; color: var(--muted-foreground); font: 400 var(--text-xs) / 1.5 var(--font-mono); }
 .card-text { margin-block: var(--space-3) var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: var(--leading-body); }
-.card-text a { position: relative; z-index: 1; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; }
 .card-host + .card-foot { padding-top: var(--space-5); }
 .card-foot .px-badge { min-width: 0; border-color: var(--line); background: transparent; color: var(--muted-foreground); white-space: normal; }
-.card-foot .px-button { flex: none; }
+/* Clicks go through to the card's link, which is underneath. */
+.card-foot .px-button { flex: none; width: var(--control-sm); padding: 0; pointer-events: none; }
 @media (hover: hover) {
   .card:hover { border-color: var(--primary); }
   .card:hover .px-button { background: var(--primary); color: var(--primary-foreground); border-color: var(--border); }
@@ -94,6 +94,13 @@ h3:not(.card-name) { font-size: var(--text-xl); }
 .entry code { font: inherit; }
 .guide strong { font-weight: var(--weight-medium); }
 .links { display: grid; gap: var(--space-2); }
+
+/* A tool's page */
+.item { gap: var(--space-9); padding-block: var(--space-8) var(--space-10); }
+.item-about { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-4); overflow-wrap: anywhere; }
+.item-about .card-host { margin: 0; font-size: var(--text-sm); }
+.item-about .px-button { margin-top: var(--space-3); }
+.item-places { display: grid; gap: var(--space-1); color: var(--muted-foreground); font-size: var(--text-sm); }
 
 /* The "Brand" page */
 .brand { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9); padding-block: var(--space-9) var(--space-10); }
