@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import readme from '../data/README.md?raw';
-import { agentFiles, structuredData } from './agents';
+import { agentFiles, breadcrumbs, structuredData } from './agents';
 import { AddPage } from './AddPage';
 import { BrandPage } from './BrandPage';
 import { fillTemplate, itemPages, itemTemplate } from './items';
@@ -60,4 +60,4 @@ export function itemAt(path: string, template: string) {
 }
 
 const itemHtml = (template: string, item: (typeof items.list)[number]) =>
-  fillTemplate(template, item, renderToStaticMarkup(<ItemMain item={item} items={items} />));
+  fillTemplate(template, item, breadcrumbs(item), renderToStaticMarkup(<ItemMain item={item} items={items} />));

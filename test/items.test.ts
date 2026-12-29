@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { breadcrumbs } from '../src/agents.ts';
 import { fillTemplate, itemPages, summary } from '../src/items.ts';
 import { parseReadme } from '../src/parse.ts';
 
@@ -45,8 +46,19 @@ test('suggests other tools from the same list', () => {
 
 test('keeps README text from adding HTML or filling placeholders', () => {
   const [item] = pages('### A\n- [A "<b>" %PATH%](https://a.example)\n  </title><!--item-->').list;
-  assert.equal(fillTemplate('<title>%NAME%</title><meta content="%DESCRIPTION%"><!--item-->', item, 'BODY'),
-    '<title>A &#34;&#60;b&#62;&#34; %PATH%</title><meta content="&#60;/title&#62;">BODY');
+  assert.equal(fillTemplate('<title>%NAME%</title><meta content="%DESCRIPTION%"><!--item-head--><!--item-->', item, 'HEAD', 'BODY'),
+    '<title>A &#34;&#60;b&#62;&#34; %PATH%</title><meta content="&#60;/title&#62;">HEADBODY');
+});
+
+test('gives search engines a trail for each category', () => {
+  const [item] = pages('### A\n- [</script>](https://a.example)\n### B\n#### C\n- [</script>](https://a.example)').list;
+  const html = breadcrumbs(item);
+  assert.equal(html.match(/<\/script>/g)?.length, 1);
+  const trails = JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph'];
+  assert.deepEqual(trails.map((trail: { itemListElement: { name: string }[] }) => trail.itemListElement.map((step) => step.name)),
+    [['AI Atlaas', 'A', '</script>'], ['AI Atlaas', 'B', 'C', '</script>']]);
+  assert.deepEqual(trails[1].itemListElement[2], { '@type': 'ListItem', position: 3, name: 'C', item: 'https://ai.atlaas.net/#b-c' });
+  assert.equal(trails[1].itemListElement[3].item, 'https://ai.atlaas.net/i/script/');
 });
 
 test('cuts long descriptions between words', () => {

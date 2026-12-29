@@ -70,14 +70,15 @@ export function summary({ tool, places }: Item): string {
 
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Puts one tool into the template. `body` is HTML, and the rest is text from the README. */
-export function fillTemplate(template: string, item: Item, body: string): string {
+/** Puts one tool into the template. `head` and `body` are HTML, and the rest is text from the README. */
+export function fillTemplate(template: string, item: Item, head: string, body: string): string {
   const values: Record<string, string> = {
     '%NAME%': escapeHtml(item.tool.name),
     '%DESCRIPTION%': escapeHtml(summary(item)),
     '%PATH%': item.path,
+    '<!--item-head-->': head,
     '<!--item-->': body,
   };
   // All at once, so a README entry that contains one of these is left as it is.
-  return template.replace(/%(?:NAME|DESCRIPTION|PATH)%|<!--item-->/g, (key) => values[key]);
+  return template.replace(/%(?:NAME|DESCRIPTION|PATH)%|<!--item(?:-head)?-->/g, (key) => values[key]);
 }
