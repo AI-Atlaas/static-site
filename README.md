@@ -6,7 +6,9 @@ The website for [AI-Atlaas](https://github.com/AI-Atlaas/AI-Atlaas), at [ai.atla
 
 ## How it updates
 
-The [Site workflow](.github/workflows/site.yml) checks the README about every 30 minutes. When it has changed, the workflow builds the page, publishes it to GitHub Pages and saves the new copy in `data/`. To update right away, run the workflow by hand from the Actions tab.
+When the README changes, a [workflow in AI-Atlaas](https://github.com/AI-Atlaas/AI-Atlaas/blob/main/.github/workflows/update-site.yml) starts the [Site workflow](.github/workflows/site.yml) here. It builds the page, publishes it to GitHub Pages and saves the new copy in `data/`. You can also run it by hand from the Actions tab.
+
+The trigger needs the `SITE_TRIGGER_TOKEN` secret in AI-Atlaas: a fine-grained token for this repo with Actions set to read and write. If it expires, updates still arrive through a scheduled check, but that can take hours because GitHub often skips scheduled runs.
 
 If the new README has no tools, or more than a fifth of them are gone, the workflow stops and the current site stays up. If the drop is intended, run it by hand with `allow_shrink` on. Entries it can't read are left out and listed as warnings on the run.
 

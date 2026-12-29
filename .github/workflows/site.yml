@@ -1,7 +1,7 @@
 name: Site
 
-# Publishes the site when this repo changes, and when the AI-Atlaas README does. The README is public,
-# so checking it needs no token or secret.
+# Publishes the site when this repo changes, and when the AI-Atlaas README does. A workflow in AI-Atlaas
+# starts this one after a README change. The schedule is a backup, because GitHub often skips scheduled runs.
 on:
   push:
     branches: [main]
@@ -41,6 +41,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           ALLOW_SHRINK: ${{ inputs.allow_shrink || false }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/fetch-readme.ts
       - name: Decide whether to publish
         id: plan

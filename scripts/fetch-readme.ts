@@ -4,10 +4,14 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { parseReadme } from '../src/parse.ts';
 import { checkUpdate } from './check-update.ts';
 
-const SOURCE = 'https://raw.githubusercontent.com/AI-Atlaas/AI-Atlaas/main/README.md';
+// The API, because raw.githubusercontent.com can serve a copy that is a few minutes old.
+const SOURCE = 'https://api.github.com/repos/AI-Atlaas/AI-Atlaas/contents/README.md?ref=main';
 const file = new URL('../data/README.md', import.meta.url);
 
-const response = await fetch(SOURCE, { signal: AbortSignal.timeout(30_000) });
+const headers: Record<string, string> = { accept: 'application/vnd.github.raw+json' };
+// Optional. Without a token, GitHub allows fewer requests.
+if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const response = await fetch(SOURCE, { headers, signal: AbortSignal.timeout(30_000) });
 if (!response.ok) throw new Error(`${SOURCE} answered ${response.status}`);
 const next = await response.text();
 const current = await readFile(file, 'utf8');
