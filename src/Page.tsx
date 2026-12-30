@@ -1,4 +1,4 @@
-import { Icon, PixelButton, PixelCard } from '@ai-atlaas/pixel-foundry';
+import { Icon, PixelBadge, PixelButton, PixelCard, PixelLinkButton } from '@ai-atlaas/pixel-foundry';
 import type { Items } from './items';
 import { sectionCount, type Atlas, type Inline, type Tool } from './parse';
 
@@ -76,7 +76,7 @@ export function Header({ home, skip }: { home: string; skip: string }) {
               <span className="when-dark"><Icon name="moon" size={12} /></span>
               <span className="when-light"><Icon name="sun" size={12} /></span>
             </PixelButton>
-            <a className="px-button sm" href={`${home}add/`}><Icon name="plus" size={12} /> Add a tool</a>
+            <PixelLinkButton size="sm" href={`${home}add/`}><Icon name="plus" size={12} /> Add a tool</PixelLinkButton>
           </div>
         </div>
       </header>
@@ -92,7 +92,7 @@ export function Footer({ home }: { home: string }) {
           <div className="footer-brand">
             <Logo home={home} />
             <p>An open directory of AI tools, built by its community on GitHub.</p>
-            <a className="px-button outline sm" href={repo}><Icon name="star" size={12} /> Star on GitHub</a>
+            <PixelLinkButton variant="outline" size="sm" href={repo}><Icon name="star" size={12} /> Star on GitHub</PixelLinkButton>
           </div>
           <nav className="footer-links" aria-labelledby="footer-directory">
             <h2 id="footer-directory">Directory</h2>
@@ -146,7 +146,7 @@ export function Cards({ tools, category, items, home, nested }: { tools: Tool[];
             {/* The whole card opens the tool's page, so links in the description only work there. Kept when empty, for its height. */}
             <p className="card-text">{tool.description.map((part, key) => (part.type === 'link' ? part.text : renderInline(part, key)))}</p>
             <div className="card-foot">
-              <span className="px-badge">{category}</span>
+              <PixelBadge>{category}</PixelBadge>
               {/* The name's link covers the whole card, so this is only its visible button. */}
               <span className="px-button outline sm" aria-hidden="true"><Icon name="arrow" size={12} /></span>
             </div>

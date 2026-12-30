@@ -1,4 +1,6 @@
-// Theme, search, the current category and the copy button. The pages are complete without this file.
+// Theme, search, the current category and the copy buttons. The pages are complete without this file.
+import { enableCopyButtons } from '@ai-atlaas/pixel-foundry/copy';
+
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 const $$ = <T extends Element>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
 
@@ -14,21 +16,7 @@ toggle.addEventListener('click', () => {
 
 if (document.querySelector('#search')) directory();
 
-for (const button of $$<HTMLButtonElement>('[data-copy]')) {
-  const label = button.querySelector('span')!;
-  const source = (button.closest('[data-copy-group]') ?? document).querySelector('[data-copy-text]')!;
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(source.textContent ?? '');
-      label.textContent = 'Copied';
-    } catch {
-      // The browser blocked the clipboard, so the text is selected for copying by hand.
-      getSelection()?.selectAllChildren(source);
-      label.textContent = 'Selected';
-    }
-    setTimeout(() => { label.textContent = 'Copy'; }, 2000);
-  });
-}
+enableCopyButtons();
 
 function directory() {
   const input = $<HTMLInputElement>('#search');

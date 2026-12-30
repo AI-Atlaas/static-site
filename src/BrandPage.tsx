@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon, PixelButton, PixelCard } from '@ai-atlaas/pixel-foundry';
+import { Icon, PixelCard, PixelCopyButton, PixelLinkButton } from '@ai-atlaas/pixel-foundry';
 import { Footer, Header } from './Page';
 
 const brandBook = 'https://www.figma.com/design/UyqEmEsTv91E3zxWOO6gLR/Brand-Book?node-id=0-1';
@@ -70,8 +70,8 @@ export function BrandPage() {
           <h1>Brand</h1>
           <p className="lede">Logos and colors for articles, talks, videos and anything else that mentions AI Atlaas or Pixel Foundry.</p>
           <div className="brand-actions">
-            <a className="px-button" href="ai-atlaas-brand.zip" download><Icon name="download" size={12} /> Download AI Atlaas logos</a>
-            <a className="px-button outline" href={brandBook}>Open the brand book <Icon name="external" size={12} /></a>
+            <PixelLinkButton href="ai-atlaas-brand.zip" download><Icon name="download" size={12} /> Download AI Atlaas logos</PixelLinkButton>
+            <PixelLinkButton variant="outline" href={brandBook}>Open the brand book <Icon name="external" size={12} /></PixelLinkButton>
           </div>
           <nav className="brand-nav" aria-label="On this page">
             <a href="#color">Full color</a><a href="#primary">Primary</a><a href="#secondary">Secondary</a><a href="#mono">Mono</a><a href="#colors">Colors</a><a href="#pixel-foundry">Pixel Foundry</a>
@@ -89,15 +89,15 @@ export function BrandPage() {
           <ul className="swatches">
             {colors.map(({ name, hex, use }) => (
               <li key={hex}>
-                <PixelCard className="swatch" data-copy-group="">
+                <PixelCard className="swatch">
                   <div className="swatch-color" style={{ background: hex }} />
                   <h3>{name}</h3>
                   <p>{use}</p>
                   <dl>
-                    <div><dt>HEX</dt><dd><code data-copy-text="">{hex}</code></dd></div>
+                    <div><dt>HEX</dt><dd><code>{hex}</code></dd></div>
                     <div><dt>RGB</dt><dd><code>{rgb(hex)}</code></dd></div>
                   </dl>
-                  <PixelButton variant="outline" size="sm" className="js-only" data-copy=""><Icon name="copy" size={12} /> <span role="status">Copy</span><span className="px-visually-hidden"> {name} HEX code</span></PixelButton>
+                  <PixelCopyButton text={hex} variant="outline" size="sm" aria-label={`Copy ${name} HEX code`} />
                 </PixelCard>
               </li>
             ))}
@@ -134,7 +134,7 @@ function Assets({ id, title, assets, children }: { id: string; title: string; as
               <p>{asset.use}</p>
               <div className="asset-files">
                 {Object.entries(asset.files).map(([label, file]) => (
-                  <a key={file} className="px-button outline sm" href={file} download aria-label={`${label}: ${asset.title}`}><Icon name="download" size={12} /> {label}</a>
+                  <PixelLinkButton key={file} variant="outline" size="sm" href={file} download aria-label={`${label}: ${asset.title}`}><Icon name="download" size={12} /> {label}</PixelLinkButton>
                 ))}
                 <span>PNG is {asset.width} × {asset.height}</span>
               </div>

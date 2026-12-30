@@ -1,4 +1,4 @@
-import { Icon } from '@ai-atlaas/pixel-foundry';
+import { Icon, PixelLinkButton } from '@ai-atlaas/pixel-foundry';
 import type { Item, Items } from './items';
 import { Cards, Footer, Header, renderInline } from './Page';
 
@@ -27,7 +27,7 @@ export function ItemMain({ item, items }: { item: Item; items: Items }) {
         <h1>{tool.name}</h1>
         <p className="card-host">{tool.host}</p>
         {tool.description.length > 0 && <p className="lede">{tool.description.map(renderInline)}</p>}
-        <a className="px-button" href={tool.href} target="_blank" rel="noopener">Visit website <Icon name="external" size={12} /></a>
+        <PixelLinkButton href={tool.href} target="_blank" rel="noopener">Visit website <Icon name="external" size={12} /></PixelLinkButton>
       </article>
       {related.length > 0 && (
         <section aria-labelledby="related">

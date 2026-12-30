@@ -7,7 +7,7 @@
 :root { --header: 56px; }
 html { scroll-padding-top: calc(var(--header) + 24px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; overflow-x: clip; }
-[hidden], html:not(.js) .js-only { display: none !important; }
+[hidden], html:not(.js) :is(.js-only, [data-px-copy]) { display: none !important; }
 :where(h1, h2, h3, h4, p, ul) { margin: 0; }
 :where(ul) { padding: 0; list-style: none; }
 h1, h2, h3:not(.card-name) { font-family: var(--font-pixel); font-weight: 400; line-height: var(--leading-tight); text-wrap: balance; }
@@ -88,10 +88,7 @@ h3:not(.card-name) { font-size: var(--text-xl); }
 .steps > li { counter-increment: step; }
 .step { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-3); }
 .step h2::before { content: counter(step) '. '; color: var(--primary); }
-.entry { display: grid; justify-items: start; gap: var(--space-3); width: 100%; }
-.entry pre { width: 100%; margin: 0; padding: var(--space-4); overflow-x: auto; border: 1px solid var(--line); background: var(--background); font: 400 var(--text-sm) / var(--leading-body) var(--font-mono); }
-.entry pre:focus-visible { outline: 2px dashed var(--ring); outline-offset: var(--focus-offset); }
-.entry code { font: inherit; }
+.step .px-code-block { width: 100%; background: var(--background); }
 .guide strong { font-weight: var(--weight-medium); }
 .links { display: grid; gap: var(--space-2); }
 

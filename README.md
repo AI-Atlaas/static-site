@@ -32,7 +32,7 @@ npm run build      # writes dist/
 - `src/items.ts` gives every tool its own page address, such as `/i/perplexity/`, and `src/ItemPage.tsx` is the page. `i/_template/index.html` is the HTML around it.
 - `src/AddPage.tsx` is the "Add a tool" help page.
 - `src/BrandPage.tsx` is the page with the logos and colors. The files are in `public/brand/`. After changing one, also update its zip there.
-- `src/client.ts` adds search, the theme switch, the current category and the copy button.
+- `src/client.ts` adds search, the theme switch, the current category and the copy buttons.
 
 ## License
 
