@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon, PixelButton, PixelCard } from '@ai-atlaas/pixel-foundry';
+import { Icon, PixelCard, PixelCodeBlock, PixelLinkButton } from '@ai-atlaas/pixel-foundry';
 import { entryTemplate } from './entry';
 import { Footer, Header, repo } from './Page';
 
@@ -19,15 +19,12 @@ export function AddPage() {
           </Step>
           <Step title="Write the entry">
             <p>Copy this, then put in the tool's name, link and description. Keep the spaces at the start of the second line.</p>
-            <div className="entry">
-              <pre tabIndex={0} aria-label="Entry to copy"><code data-copy-text="">{entryTemplate}</code></pre>
-              <PixelButton variant="outline" size="sm" className="js-only" data-copy=""><Icon name="copy" size={12} /> <span role="status">Copy</span></PixelButton>
-            </div>
+            <PixelCodeBlock label="Entry to copy" code={entryTemplate} copyLabel="Copy" />
           </Step>
           <Step title="Add it to the README">
             <p>Open the README in GitHub's editor. If GitHub asks you to fork the repository, say yes. That makes your own copy to edit.</p>
             <p>Find your category's heading and paste the entry after the last tool in it, with an empty line above and below.</p>
-            <a className="px-button" href={editReadme}>Edit the README <Icon name="external" size={12} /></a>
+            <PixelLinkButton href={editReadme}>Edit the README <Icon name="external" size={12} /></PixelLinkButton>
           </Step>
           <Step title="Create the pull request">
             <p>Select <strong>Commit changes</strong>, then <strong>Propose changes</strong>. On the next page, select <strong>Create pull request</strong>.</p>
